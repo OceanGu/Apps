@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日程管理系统注册页</title>
+
+    <link rel="stylesheet" href="static/css/a.css">
+    <script src="static/js/regester.js"></script>
+</head>
+<body>
+<div id="title">
+    <div id="t1"><h1>欢迎来到日程管理系统</h1></div>
+    <div id="t2"><h2>请注册</h2></div>
+</div>
+<form method="post" action="./index.html" onsubmit="return loginCheck()" >
+    <div id="div1">
+        <table border="1">
+            <tbody>
+            <tr>
+                <td class="td1">请输入账号</td>
+                <td colspan="2" class="td2"><input type="text" name="username" id="username" onblur="Checkuser()"><span id="check1"></span></td>
+            </tr>
+            <tr>
+                <td class="td1">请输入密码</td>
+                <td colspan="2" class="td2"><input type="password" name="password" id="password"
+                                                   onblur="Checkpass()"><span id="check2"></span></td>
+            </tr>
+            <tr>
+                <td class="td1">确认密码</td>
+                <td colspan="2" class="td2"><input type="password" name="password1" id="password1" onblur="Checkpass1()"><span
+                        id="check3"></span></td>
+            </tr>
+            <tr id="tr">
+                <td colspan="3" id="td3">
+                    <div id="div3">
+                        <input type="submit" value="注册" class="tr3">
+                        <input type="reset" value="重置" class="tr3" onclick="(function(){
+                                    var checkuser=document.getElementById('check1')
+                                    var checkpass=document.getElementById('check2')
+                                    var checkpass1=document.getElementById('check3')
+                                    checkuser.innerText=''
+                                    checkpass.innerText=''
+                                    checkpass1.innerText=''
+                                })()">
+                        <button class="tr3"><a href="./index.html">去登录</a></button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</form>
+</body>
+</html>

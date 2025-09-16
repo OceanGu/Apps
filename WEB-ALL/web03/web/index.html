@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+<!--    <base href="/web03/">-->
+</head>
+<body>
+<!--//相对路径，相当于当前资源的路径来找目标资源-->
+<!--，http://localhost:8080/web03/static/image/a.jpg-->
+<!--    <img src="./static/image/a.jpg" alt="未加载" />-->
+<!--缺点，受当前资源的位置影响，不同的位置的html获取资源的路径不同-->
+<!---->
+
+<!--//绝对路径，以固定出发点找目标资源
+语法：以/开头,web03就是web-->
+<!--    <img src="/x/y/z">-->
+<!--http://localhost:8080/x/y/z-->
+<!--缺点;要补充项目的上下文即/web03，运行配置中设置的别名，一改变要该很多个-->
+<!--不同的位置的html获取资源的路径相同-->
+<!--<img src="/web03/static/image/a.jpg">-->
+
+
+<!--不好-->
+<img src="static/image/a.jpg">
+<!--<base href="/web03/">,统一添加上下文路径-->
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/Schdule-sys/Schdule-sys.iml" filepath="$PROJECT_DIR$/Schdule-sys/Schdule-sys.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/WEB-ALL.iml" filepath="$PROJECT_DIR$/.idea/WEB-ALL.iml" />
+      <module fileurl="file://$PROJECT_DIR$/demo01-web01/demo01-web01.iml" filepath="$PROJECT_DIR$/demo01-web01/demo01-web01.iml" />
+      <module fileurl="file://$PROJECT_DIR$/headline_news/headline_news.iml" filepath="$PROJECT_DIR$/headline_news/headline_news.iml" />
+      <module fileurl="file://$PROJECT_DIR$/web02-servletconfig_text/web02-servletconfig_text.iml" filepath="$PROJECT_DIR$/web02-servletconfig_text/web02-servletconfig_text.iml" />
+      <module fileurl="file://$PROJECT_DIR$/web03/web03-path.iml" filepath="$PROJECT_DIR$/web03/web03-path.iml" />
+      <module fileurl="file://$PROJECT_DIR$/web04-cookie-session/web04-cookie-session.iml" filepath="$PROJECT_DIR$/web04-cookie-session/web04-cookie-session.iml" />
+      <module fileurl="file://$PROJECT_DIR$/web05-filter/web05-filter.iml" filepath="$PROJECT_DIR$/web05-filter/web05-filter.iml" />
+      <module fileurl="file://$PROJECT_DIR$/web06-listener/web06-listener.iml" filepath="$PROJECT_DIR$/web06-listener/web06-listener.iml" />
+      <module fileurl="file://$PROJECT_DIR$/web07-ajax/web07-ajax.iml" filepath="$PROJECT_DIR$/web07-ajax/web07-ajax.iml" />
+    </modules>
+  </component>
+</project>
