@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace等于mapper接口类的全限定名,这样实现对应 -->
+<mapper namespace="org.mapper.Mapper">
+<!--    传入单个简单类型-->
+    <sql id="hh" >
+
+    </sql>
+
+    <select id="queryById" resultType="org.example.Employee">
+        <include refid="hh"/>
+        select emp_id empId,emp_name empName,emp_salary empSalary from t_emp where emp_id=#{id}
+    </select>
+    <select id="queryByid" resultType="map">
+        select emp_name,emp_salary from t_emp where emp_id=#{id}
+    </select>
+    <delete id="deleteById">
+        delete from t_emp where id=#{a}
+    </delete>
+    <select id="queryBySalary" resultType="org.example.Employee">
+        select emp_id,emp_name,emp_salary from t_emp where emp_salary>#{b}
+    </select>
+    <select id="queryBySalaryName" resultType="employee">
+        select emp_id,emp_name,emp_salary from t_emp
+<!--        <where>-->
+<!--            <if test="a !=null and a &gt; 100">-->
+<!--                emp_salary=#{a}-->
+<!--            </if>-->
+<!--            <if test="b!=null">-->
+<!--                and emp_name=#{b}-->
+<!--            </if>-->
+<!--        </where>-->
+
+        <trim prefix="where" prefixOverrides="and|or">
+            <if test="a !=null and a &gt; 100">
+                emp_salary=#{a}
+            </if>
+            <if test="b!=null">
+                and emp_name=#{b}
+            </if>
+        </trim>
+    </select>
+
+
+<!-- 传入复杂类型,主键回显到传入对象的empId  -->
+    <insert id="insertEmp" useGeneratedKeys="true" keyColumn="emp_id" keyProperty="empId">
+        insert into t_emp(emp_name,emp_salary) values(#{empName},#{empSalary})
+    </insert>
+    <update id="updateEmp" >
+        update t_emp
+
+<!--        <set>-->
+<!--        至少有一个满足-->
+<!--            <if test="empName!=null">-->
+<!--                emp_name=#{empName},-->
+<!--            </if>-->
+<!--            <if test="empSalary &gt; 100">-->
+<!--                emp_salary=#{empSalary}-->
+<!--            </if>-->
+<!--        </set>-->
+
+        <trim prefix="set" prefixOverrides="and|or">
+            <if test="empName!=null">
+                emp_name=#{empName},
+            </if>
+            <if test="empSalary &gt; 100">
+                emp_salary=#{empSalary}
+            </if>
+        </trim>
+        <where>
+            emp_id=#{empId}
+        </where>
+    </update>
+    <insert id="insertEmpMap" >
+        insert into t_emp(emp_name,emp_salary) values(#{name},#{salary})
+    </insert>
+<!--    传入多个简单类型的参数-->
+    <select id="queryBySalaryId" resultType="org.example.Employee">
+        <!--        select emp_id empId,emp_name empName,emp_salary empSalary from t_emp where emp_salary=#{arg0},emp_id=#{arg1}-->
+        select emp_id,emp_name,emp_salary from t_emp where emp_salary=#{a},emp_id=#{b}
+    </select>
+
+
+    <select id="queryBatch" resultType="employee" >
+        select * from t_emp where emp_id in
+        <foreach collection="ids" open="(" close=")" separator="," item="i">
+            #{i}
+        </foreach>
+    </select>
+    <delete id="deleteBatch">
+        delete from t_emp where emp_id in
+        <foreach collection="ids" item="i" separator="," close=")" open="(">
+            #{i}
+        </foreach>
+    </delete>
+    <update id="updateBatch" >
+        <foreach collection="employees" item="i">
+            update t_emp set emp_salary=#{i.empSalary},emp_name=#{i.empName} where emp_id=#{i.empId};
+        </foreach>
+    </update>
+    <insert id="insertBatch" >
+        insert into t_emp(emp_name,emp_salary) values
+        <foreach collection="employees" item="i" separator=",">
+            (#{i.empName},#{i.empSalary})
+        </foreach>
+    </insert>
+</mapper>

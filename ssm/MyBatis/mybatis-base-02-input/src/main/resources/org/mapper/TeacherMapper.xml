@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace等于mapper接口类的全限定名,这样实现对应 -->
+<mapper namespace="org.mapper.TeacherMapper">
+    <resultMap id="tmap" type="org.example.Teacher">
+
+        <!--        这样设置可以设置深层次的对应，否则只能一层-->
+        <!--        设置主键的对应关系-->
+        <id column="t_id" property="tId"></id>
+        <!--        设置其他列和属性名的对应关系-->
+        <result column="t_name" property="tName"></result>
+    </resultMap>
+
+<!--    <select id="queryById" resultMap="tmap">-->
+    <select id="queryById" resultType="org.example.Teacher">
+        select * from t_teacher where t_id=#{id}
+    </select>
+    <insert id="insertTeach">
+        <selectKey order="BEFORE" resultType="string" keyProperty="tId">
+            select replace(uuid(),"-","");
+        </selectKey>
+        insert into t_teacher(t_id,t_name) values(#{tId},#{tName})
+    </insert>
+</mapper>

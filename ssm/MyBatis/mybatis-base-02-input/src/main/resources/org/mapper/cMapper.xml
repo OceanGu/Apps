@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace等于mapper接口类的全限定名,这样实现对应 -->
+<mapper namespace="org.mapper.cMapper">
+    <resultMap id="cusmap" type="customer">
+        <id column="customer_id" property="customerId" />
+<!--        <result column="customer_name" property="customerName"/>-->
+<!--        1对多-->
+        <collection property="orders" ofType="order">
+            <id column="order_id" property="orderId"/>
+<!--            <result column="order_name" property="orderName"/>-->
+<!--            <result column="customer_id" property="customerId"/>-->
+        </collection>
+    </resultMap>
+    <select id="queryCustomerById" resultMap="cusmap">
+        SELECT * from t_customer t1 JOIN t_order t2
+        on t1.customer_id=t2.customer_id
+        WHERE t1.customer_id=1
+    </select>
+
+</mapper>
