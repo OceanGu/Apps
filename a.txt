@@ -1,2 +1,8 @@
+<<<<<<< HEAD
 hhhhhgdgdgdgdfdfg111111111
 new 3333333
+=======
+hhhhhgdgdgdgdfdfg111111111222222
+new
+
+>>>>>>> new
